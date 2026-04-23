@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Make a Reservation</h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3">
+                            {{ form.datetime.label(class="form-label") }}
+                            {{ form.datetime(class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.table.label(class="form-label") }}
+                            {{ form.table(class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.guests.label(class="form-label") }}
+                            {{ form.guests(class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.submit(class="btn btn-primary") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

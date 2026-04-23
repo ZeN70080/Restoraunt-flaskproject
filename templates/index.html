@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="jumbotron bg-light p-5 rounded">
+        <h1 class="display-4">Welcome to Our Restaurant!</h1>
+        <p class="lead">Experience delicious food and great service at our cozy restaurant.</p>
+        <hr class="my-4">
+        <p>Check out our menu, make a reservation, or place an order online.</p>
+        
+        {% if current_user.is_authenticated %}
+            <a class="btn btn-primary btn-lg" href="{{ url_for('menu') }}" role="button">View Menu</a>
+            <a class="btn btn-success btn-lg ms-2" href="{{ url_for('reservation') }}" role="button">Make Reservation</a>
+            <a class="btn btn-info btn-lg ms-2" href="{{ url_for('order') }}" role="button">Place Order</a>
+            <a class="btn btn-warning btn-lg ms-2" href="{{ url_for('logout') }}" role="button">Logout</a>
+        {% else %}
+            <a class="btn btn-primary btn-lg" href="{{ url_for('sign_in') }}" role="button">Sign in</a>
+            <a class="btn btn-success btn-lg ms-2" href="{{ url_for('sign_up') }}" role="button">Sign Up</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

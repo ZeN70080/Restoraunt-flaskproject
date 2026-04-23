@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Our Menu</h1>
+    <div class="row">
+        {% for item in menu_items %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.name }}</h5>
+                    <p class="card-text">{{ item.description or "Delicious food item" }}</p>
+                    {% if item.weight %}
+                    <p class="card-text"><small class="text-muted">Weight: {{ item.weight }}g</small></p>
+                    {% endif %}
+                    {% if item.ingredient %}
+                    <p class="card-text"><small class="text-muted">Ingredients: {{ item.ingredient }}</small></p>
+                    {% endif %}
+                    <h4 class="card-text text-primary">${{ "%.2f"|format(item.price) }}</h4>
+                    <a href="{{ url_for('order') }}" class="btn btn-success">Order Now</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

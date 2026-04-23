@@ -1,0 +1,82 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="annotated-types" />
+          <option value="anyio" />
+          <option value="blinker" />
+          <option value="build" />
+          <option value="CacheControl" />
+          <option value="certifi" />
+          <option value="cffi" />
+          <option value="charset-normalizer" />
+          <option value="cleo" />
+          <option value="click" />
+          <option value="colorama" />
+          <option value="crashtest" />
+          <option value="cryptography" />
+          <option value="databases" />
+          <option value="distlib" />
+          <option value="dnspython" />
+          <option value="dulwich" />
+          <option value="email_validator" />
+          <option value="fastapi" />
+          <option value="fastjsonschema" />
+          <option value="filelock" />
+          <option value="Flask" />
+          <option value="Flask-Login" />
+          <option value="Flask-SQLAlchemy" />
+          <option value="Flask-WTF" />
+          <option value="greenlet" />
+          <option value="gunicorn" />
+          <option value="h11" />
+          <option value="idna" />
+          <option value="installer" />
+          <option value="itsdangerous" />
+          <option value="jaraco.classes" />
+          <option value="Jinja2" />
+          <option value="jwt" />
+          <option value="keyring" />
+          <option value="MarkupSafe" />
+          <option value="more-itertools" />
+          <option value="msgpack" />
+          <option value="packaging" />
+          <option value="pexpect" />
+          <option value="pkginfo" />
+          <option value="platformdirs" />
+          <option value="poetry" />
+          <option value="poetry-core" />
+          <option value="poetry-plugin-export" />
+          <option value="ptyprocess" />
+          <option value="pycparser" />
+          <option value="pydantic" />
+          <option value="pydantic-settings" />
+          <option value="pydantic_core" />
+          <option value="PyJWT" />
+          <option value="pyproject_hooks" />
+          <option value="python-dotenv" />
+          <option value="pywin32-ctypes" />
+          <option value="rapidfuzz" />
+          <option value="requests" />
+          <option value="requests-toolbelt" />
+          <option value="shellingham" />
+          <option value="sniffio" />
+          <option value="SQLAlchemy" />
+          <option value="starlette" />
+          <option value="tomlkit" />
+          <option value="trove-classifiers" />
+          <option value="typing-inspection" />
+          <option value="typing_extensions" />
+          <option value="urllib3" />
+          <option value="uvicorn" />
+          <option value="virtualenv" />
+          <option value="Werkzeug" />
+          <option value="WTForms" />
+          <option value="Flask-Caching" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

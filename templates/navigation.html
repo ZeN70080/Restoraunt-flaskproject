@@ -1,0 +1,22 @@
+<div class="card-header">
+    <ul class="nav nav-tabs card-header-tabs">
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="true" href="{{url_for('index')}}">Main page</a>
+      </li>
+      {% if current_user.is_authenticated %}
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="true" href="{{url_for('reservation')}}">Table reservation</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="true" href="{{url_for('order')}}">Place an order</a>
+      </li>
+      {% else %}
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="true" href="{{url_for('sign_up')}}">Sign up</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="true" href="{{url_for('sign_in')}}">Sign in</a>
+      </li>
+      {% endif %}
+    </ul>
+</div>
