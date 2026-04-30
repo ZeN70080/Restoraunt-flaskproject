@@ -1,27 +1,215 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container mt-4">
-    <h1>Our Menu</h1>
-    <div class="row">
-        {% for item in menu_items %}
-        <div class="col-md-4 mb-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">{{ item.name }}</h5>
-                    <p class="card-text">{{ item.description or "Delicious food item" }}</p>
-                    {% if item.weight %}
-                    <p class="card-text"><small class="text-muted">Weight: {{ item.weight }}g</small></p>
-                    {% endif %}
-                    {% if item.ingredient %}
-                    <p class="card-text"><small class="text-muted">Ingredients: {{ item.ingredient }}</small></p>
-                    {% endif %}
-                    <h4 class="card-text text-primary">${{ "%.2f"|format(item.price) }}</h4>
-                    <a href="{{ url_for('order') }}" class="btn btn-success">Order Now</a>
+<!-- Menu Header -->
+<div class="bg-gradient-to-r from-primary to-secondary py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-white font-playfair mb-4">Our Exquisite Menu</h1>
+        <p class="text-xl text-white/90 max-w-2xl mx-auto">Discover our carefully crafted dishes made with the finest ingredients and culinary expertise</p>
+    </div>
+</div>
+
+<!-- Menu Categories -->
+<div class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap justify-center mb-8 gap-2">
+            <button class="category-tab active bg-primary text-white px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="all">
+                All Items
+            </button>
+            <button class="category-tab bg-white text-gray-700 hover:bg-primary hover:text-white px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="appetizers">
+                Appetizers
+            </button>
+            <button class="category-tab bg-white text-gray-700 hover:bg-primary hover:text-white px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="mains">
+                Main Courses
+            </button>
+            <button class="category-tab bg-white text-gray-700 hover:bg-primary hover:text-white px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="desserts">
+                Desserts
+            </button>
+            <button class="category-tab bg-white text-gray-700 hover:bg-primary hover:text-white px-6 py-2 rounded-full font-medium transition-all duration-300" data-category="beverages">
+                Beverages
+            </button>
+        </div>
+        
+        <!-- Menu Items Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-items">
+            {% for item in menu_items %}
+            <div class="menu-item bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-xl" data-category="{{ item.category }}">
+                <!-- Item Image Placeholder -->
+                <div class="h-48 bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                    <i class="fas fa-utensils text-4xl text-primary/50"></i>
+                </div>
+                
+                <!-- Item Details -->
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-xl font-bold text-gray-900 font-playfair">{{ item.name }}</h3>
+                        <div class="text-right">
+                            <span class="text-2xl font-bold text-primary">${{ "%.2f"|format(item.price) }}</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-4">{{ item.description or "Delicious food item prepared with care and expertise" }}</p>
+                    
+                    <!-- Item Details -->
+                    <div class="space-y-2 mb-4">
+                        {% if item.weight %}
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-weight mr-2 text-primary"></i>
+                            <span>Weight: {{ item.weight }}g</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if item.ingredient %}
+                        <div class="flex items-start text-sm text-gray-500">
+                            <i class="fas fa-leaf mr-2 text-primary mt-1"></i>
+                            <span>Ingredients: {{ item.ingredient }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Order Button -->
+                    <a href="{{ url_for('order') }}" class="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 text-center block">
+                        <i class="fas fa-shopping-cart mr-2"></i>
+                        Order Now
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Empty State -->
+        {% if not menu_items %}
+        <div class="text-center py-16">
+            <i class="fas fa-utensils text-6xl text-gray-300 mb-4"></i>
+            <h3 class="text-2xl font-bold text-gray-600 mb-2">Menu items coming soon!</h3>
+            <p class="text-gray-500">Our chefs are preparing some amazing dishes for you.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Special Offers Section -->
+<div class="py-16 bg-gradient-to-r from-accent/20 to-primary/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-primary font-playfair mb-4">Today's Special Offers</h2>
+            <p class="text-lg text-gray-600">Don't miss out on these amazing deals!</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-lg shadow-md p-6 border-2 border-accent">
+                <div class="text-center">
+                    <i class="fas fa-percentage text-3xl text-accent mb-3"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Happy Hour</h3>
+                    <p class="text-gray-600 mb-3">20% off all appetizers</p>
+                    <p class="text-sm text-gray-500">3:00 PM - 6:00 PM</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6 border-2 border-accent">
+                <div class="text-center">
+                    <i class="fas fa-calendar-day text-3xl text-accent mb-3"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Weekend Special</h3>
+                    <p class="text-gray-600 mb-3">Free dessert with main course</p>
+                    <p class="text-sm text-gray-500">Saturday & Sunday</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6 border-2 border-accent">
+                <div class="text-center">
+                    <i class="fas fa-users text-3xl text-accent mb-3"></i>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Family Deal</h3>
+                    <p class="text-gray-600 mb-3">25% off for 4+ people</p>
+                    <p class="text-sm text-gray-500">Valid all week</p>
                 </div>
             </div>
         </div>
-        {% endfor %}
     </div>
 </div>
+
+<script>
+// Enhanced Category filtering with smooth animations
+document.addEventListener('DOMContentLoaded', function() {
+    const tabs = document.querySelectorAll('.category-tab');
+    const items = document.querySelectorAll('.menu-item');
+    const grid = document.getElementById('menu-items');
+    
+    // Set initial transition styles
+    items.forEach((item, index) => {
+        item.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+        item.style.transitionDelay = `${index * 20}ms`;
+    });
+    
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            // Prevent clicking if already active
+            if (this.classList.contains('active')) return;
+            
+            // Update active tab with smooth transition
+            tabs.forEach(t => {
+                t.classList.remove('active', 'bg-primary', 'text-white');
+                t.classList.add('bg-white', 'text-gray-700');
+            });
+            
+            this.classList.add('active', 'bg-primary', 'text-white');
+            this.classList.remove('bg-white', 'text-gray-700');
+            
+            const category = this.dataset.category;
+            
+            // Hide all items first with fade out
+            items.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px) scale(0.95)';
+                item.style.transitionDelay = '0ms';
+            });
+            
+            // Show filtered items with staggered animation
+            setTimeout(() => {
+                let visibleCount = 0;
+                items.forEach((item, index) => {
+                    if (category === 'all' || item.dataset.category === category) {
+                        item.style.display = 'block';
+                        // Use smaller delays for "all" category to make it faster
+                        const delay = category === 'all' ? Math.min(visibleCount * 10, 100) : visibleCount * 30;
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0) scale(1)';
+                            item.style.transitionDelay = `${delay}ms`;
+                        }, 20);
+                        visibleCount++;
+                    } else {
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 200);
+                    }
+                });
+                
+                // Reset transition delays after animation
+                const maxDelay = category === 'all' ? 200 : visibleCount * 30;
+                setTimeout(() => {
+                    items.forEach(item => {
+                        item.style.transitionDelay = '0ms';
+                    });
+                }, maxDelay + 300);
+            }, 200);
+        });
+    });
+    
+    // Add hover effects
+    items.forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            if (this.style.opacity === '1') {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            }
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            if (this.style.opacity === '1') {
+                this.style.transform = 'translateY(0) scale(1)';
+            }
+        });
+    });
+});
+</script>
 {% endblock %}

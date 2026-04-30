@@ -1,21 +1,197 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container mt-4">
-    <div class="jumbotron bg-light p-5 rounded">
-        <h1 class="display-4">Welcome to Our Restaurant!</h1>
-        <p class="lead">Experience delicious food and great service at our cozy restaurant.</p>
-        <hr class="my-4">
-        <p>Check out our menu, make a reservation, or place an order online.</p>
+<!-- Hero Section -->
+<div class="relative bg-gradient-to-r from-primary to-secondary overflow-hidden">
+    <div class="absolute inset-0 bg-black opacity-40"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white font-playfair mb-6">
+                Welcome to <span class="text-accent">Bella Vista</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto">
+                Experience culinary excellence in an elegant atmosphere where every meal becomes a memorable occasion
+            </p>
+            
+            {% if current_user.is_authenticated %}
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ url_for('menu') }}" class="bg-accent hover:bg-yellow-500 text-primary font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-book-open mr-2"></i>
+                    View Menu
+                </a>
+                <a href="{{ url_for('reservation') }}" class="bg-white hover:bg-gray-100 text-primary font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-calendar-alt mr-2"></i>
+                    Make Reservation
+                </a>
+                <a href="{{ url_for('order') }}" class="bg-transparent hover:bg-white hover:text-primary border-2 border-white text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-shopping-cart mr-2"></i>
+                    Order Online
+                </a>
+            </div>
+            {% else %}
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ url_for('sign_in') }}" class="bg-accent hover:bg-yellow-500 text-primary font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Sign In
+                </a>
+                <a href="{{ url_for('sign_up') }}" class="bg-white hover:bg-gray-100 text-primary font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Sign Up
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-primary font-playfair mb-4">Why Choose Bella Vista?</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Discover the perfect blend of exquisite cuisine, impeccable service, and unforgettable ambiance</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center group">
+                <div class="w-20 h-20 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                    <i class="fas fa-utensils text-2xl text-primary group-hover:text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Exceptional Cuisine</h3>
+                <p class="text-gray-600">Our expert chefs create culinary masterpieces using the finest ingredients</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="w-20 h-20 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                    <i class="fas fa-wine-glass text-2xl text-primary group-hover:text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Fine Wines</h3>
+                <p class="text-gray-600">Carefully selected wine collection to complement your dining experience</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="w-20 h-20 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                    <i class="fas fa-concierge-bell text-2xl text-primary group-hover:text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Premium Service</h3>
+                <p class="text-gray-600">Attentive staff dedicated to making your visit truly special</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="py-16 bg-gradient-to-r from-primary/10 to-secondary/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold text-primary mb-2">15+</div>
+                <div class="text-gray-600">Years of Excellence</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-primary mb-2">50+</div>
+                <div class="text-gray-600">Signature Dishes</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-primary mb-2">1000+</div>
+                <div class="text-gray-600">Happy Customers</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-primary mb-2">24/7</div>
+                <div class="text-gray-600">Online Ordering</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-primary font-playfair mb-4">What Our Guests Say</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Real experiences from our valued customers</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                </div>
+                <p class="text-gray-700 mb-4">"Absolutely phenomenal dining experience! The ambiance is perfect and the food is exquisite."</p>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold mr-3">
+                        JD
+                    </div>
+                    <div>
+                        <div class="font-semibold">John Doe</div>
+                        <div class="text-sm text-gray-600">Regular Customer</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                </div>
+                <p class="text-gray-700 mb-4">"The best restaurant in town! Great service, amazing food, and wonderful atmosphere."</p>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold mr-3">
+                        SM
+                    </div>
+                    <div>
+                        <div class="font-semibold">Sarah Miller</div>
+                        <div class="text-sm text-gray-600">Food Critic</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                    <i class="fas fa-star text-accent"></i>
+                </div>
+                <p class="text-gray-700 mb-4">"Perfect for special occasions! The attention to detail and quality is unmatched."</p>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold mr-3">
+                        RJ
+                    </div>
+                    <div>
+                        <div class="font-semibold">Robert Johnson</div>
+                        <div class="text-sm text-gray-600">Anniversary Dinner</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="py-16 bg-gradient-to-r from-primary to-secondary">
+    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-white font-playfair mb-4">Ready for an Unforgettable Dining Experience?</h2>
+        <p class="text-xl text-white mb-8">Book your table now and indulge in culinary perfection</p>
         
         {% if current_user.is_authenticated %}
-            <a class="btn btn-primary btn-lg" href="{{ url_for('menu') }}" role="button">View Menu</a>
-            <a class="btn btn-success btn-lg ms-2" href="{{ url_for('reservation') }}" role="button">Make Reservation</a>
-            <a class="btn btn-info btn-lg ms-2" href="{{ url_for('order') }}" role="button">Place Order</a>
-            <a class="btn btn-warning btn-lg ms-2" href="{{ url_for('logout') }}" role="button">Logout</a>
+        <a href="{{ url_for('reservation') }}" class="bg-accent hover:bg-yellow-500 text-primary font-bold py-4 px-10 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl">
+            <i class="fas fa-calendar-check mr-2"></i>
+            Reserve Your Table
+        </a>
         {% else %}
-            <a class="btn btn-primary btn-lg" href="{{ url_for('sign_in') }}" role="button">Sign in</a>
-            <a class="btn btn-success btn-lg ms-2" href="{{ url_for('sign_up') }}" role="button">Sign Up</a>
+        <a href="{{ url_for('sign_up') }}" class="bg-accent hover:bg-yellow-500 text-primary font-bold py-4 px-10 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl">
+            <i class="fas fa-user-plus mr-2"></i>
+            Join Us Today
+        </a>
         {% endif %}
     </div>
 </div>
